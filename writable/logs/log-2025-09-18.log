@@ -1,0 +1,146 @@
+ERROR - 2025-09-18 11:01:33 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\MySQLi\Connection.php:173
+Stack trace:
+#0 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\MySQLi\Connection.php(173): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'meesra_db', 3306, '', 0)
+#1 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\BaseConnection.php(391): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\BaseConnection.php(574): CodeIgniter\Database\BaseConnection->initialize()
+#3 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\BaseBuilder.php(1616): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\app\Models\WelcomeModel.php(108): CodeIgniter\Database\BaseBuilder->get()
+#5 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\app\Controllers\Adminapis.php(678): App\Models\WelcomeModel->get_entry_single(Array, 'user_tbl')
+#6 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\CodeIgniter.php(932): App\Controllers\Adminapis->login_now()
+#7 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Adminapis))
+#8 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\CodeIgniter.php(366): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\index.php(79): CodeIgniter\CodeIgniter->run()
+#10 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\MySQLi\Connection.php:218
+Stack trace:
+#0 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\BaseConnection.php(391): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\BaseConnection.php(574): CodeIgniter\Database\BaseConnection->initialize()
+#2 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\BaseBuilder.php(1616): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\app\Models\WelcomeModel.php(108): CodeIgniter\Database\BaseBuilder->get()
+#4 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\app\Controllers\Adminapis.php(678): App\Models\WelcomeModel->get_entry_single(Array, 'user_tbl')
+#5 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\CodeIgniter.php(932): App\Controllers\Adminapis->login_now()
+#6 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Adminapis))
+#7 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\CodeIgniter.php(366): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\index.php(79): CodeIgniter\CodeIgniter->run()
+#9 {main}
+CRITICAL - 2025-09-18 11:01:33 --> Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+in SYSTEMPATH\Database\BaseConnection.php on line 427.
+ 1 SYSTEMPATH\Database\BaseConnection.php(574): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1616): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `user_tbl`
+WHERE `email` = :email:', [...], false)
+ 3 APPPATH\Models\WelcomeModel.php(108): CodeIgniter\Database\BaseBuilder->get()
+ 4 APPPATH\Controllers\Adminapis.php(678): App\Models\WelcomeModel->get_entry_single([...], 'user_tbl')
+ 5 SYSTEMPATH\CodeIgniter.php(932): App\Controllers\Adminapis->login_now()
+ 6 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Adminapis))
+ 7 SYSTEMPATH\CodeIgniter.php(366): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-09-18 11:10:07 --> Trying to access array offset on value of type null
+in APPPATH\Controllers\Adminapis.php on line 159.
+ 1 APPPATH\Controllers\Adminapis.php(159): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Trying to access array offset on value of type null', 'E:\\xampp_new1\\htdocs\\my_projects\\InvoicingAiTool\\PlausibleBack\\app\\Controllers\\Adminapis.php', 159)
+ 2 SYSTEMPATH\CodeIgniter.php(932): App\Controllers\Adminapis->purchase_plan()
+ 3 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Adminapis))
+ 4 SYSTEMPATH\CodeIgniter.php(366): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-09-18 11:11:46 --> Trying to access array offset on value of type null
+in APPPATH\Controllers\Adminapis.php on line 158.
+ 1 APPPATH\Controllers\Adminapis.php(158): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Trying to access array offset on value of type null', 'E:\\xampp_new1\\htdocs\\my_projects\\InvoicingAiTool\\PlausibleBack\\app\\Controllers\\Adminapis.php', 158)
+ 2 SYSTEMPATH\CodeIgniter.php(932): App\Controllers\Adminapis->purchase_plan()
+ 3 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Adminapis))
+ 4 SYSTEMPATH\CodeIgniter.php(366): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-09-18 11:12:28 --> Trying to access array offset on value of type null
+in APPPATH\Controllers\Adminapis.php on line 158.
+ 1 APPPATH\Controllers\Adminapis.php(158): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Trying to access array offset on value of type null', 'E:\\xampp_new1\\htdocs\\my_projects\\InvoicingAiTool\\PlausibleBack\\app\\Controllers\\Adminapis.php', 158)
+ 2 SYSTEMPATH\CodeIgniter.php(932): App\Controllers\Adminapis->purchase_plan()
+ 3 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Adminapis))
+ 4 SYSTEMPATH\CodeIgniter.php(366): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-09-18 11:12:35 --> Trying to access array offset on value of type null
+in APPPATH\Controllers\Adminapis.php on line 158.
+ 1 APPPATH\Controllers\Adminapis.php(158): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Trying to access array offset on value of type null', 'E:\\xampp_new1\\htdocs\\my_projects\\InvoicingAiTool\\PlausibleBack\\app\\Controllers\\Adminapis.php', 158)
+ 2 SYSTEMPATH\CodeIgniter.php(932): App\Controllers\Adminapis->purchase_plan()
+ 3 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Adminapis))
+ 4 SYSTEMPATH\CodeIgniter.php(366): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-09-18 11:13:19 --> Trying to access array offset on value of type null
+in APPPATH\Controllers\Adminapis.php on line 158.
+ 1 APPPATH\Controllers\Adminapis.php(158): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Trying to access array offset on value of type null', 'E:\\xampp_new1\\htdocs\\my_projects\\InvoicingAiTool\\PlausibleBack\\app\\Controllers\\Adminapis.php', 158)
+ 2 SYSTEMPATH\CodeIgniter.php(932): App\Controllers\Adminapis->purchase_plan()
+ 3 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Adminapis))
+ 4 SYSTEMPATH\CodeIgniter.php(366): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-09-18 11:13:51 --> Trying to access array offset on value of type null
+in APPPATH\Controllers\Adminapis.php on line 158.
+ 1 APPPATH\Controllers\Adminapis.php(158): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Trying to access array offset on value of type null', 'E:\\xampp_new1\\htdocs\\my_projects\\InvoicingAiTool\\PlausibleBack\\app\\Controllers\\Adminapis.php', 158)
+ 2 SYSTEMPATH\CodeIgniter.php(932): App\Controllers\Adminapis->purchase_plan()
+ 3 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Adminapis))
+ 4 SYSTEMPATH\CodeIgniter.php(366): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ERROR - 2025-09-18 11:15:40 --> mysqli_sql_exception: Unknown column 'user_plan_client' in 'field list' in E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\MySQLi\Connection.php:295
+Stack trace:
+#0 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\MySQLi\Connection.php(295): mysqli->query('UPDATE `user_tb...', 0)
+#1 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\BaseConnection.php(692): CodeIgniter\Database\MySQLi\Connection->execute('UPDATE `user_tb...')
+#2 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\BaseConnection.php(606): CodeIgniter\Database\BaseConnection->simpleQuery('UPDATE `user_tb...')
+#3 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\BaseBuilder.php(2476): CodeIgniter\Database\BaseConnection->query('UPDATE `user_tb...', Array, false)
+#4 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\app\Models\WelcomeModel.php(91): CodeIgniter\Database\BaseBuilder->update(Array)
+#5 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\app\Controllers\Adminapis.php(164): App\Models\WelcomeModel->update_query(Array, 'user_tbl', Array)
+#6 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\CodeIgniter.php(932): App\Controllers\Adminapis->purchase_plan()
+#7 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Adminapis))
+#8 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\CodeIgniter.php(366): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\index.php(79): CodeIgniter\CodeIgniter->run()
+#10 {main}
+CRITICAL - 2025-09-18 11:15:40 --> Unknown column 'user_plan_client' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 295.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(295): mysqli->query('UPDATE `user_tbl` SET `user_plan_name` = \'ghkmkm\', `user_plan_price` = \'10\', `user_plan_dur` = \'30\', `user_plan_client` = \'\', `user_plan_date` = \'2025-09-18\'
+WHERE `user_id` = \'2\'', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(692): CodeIgniter\Database\MySQLi\Connection->execute('UPDATE `user_tbl` SET `user_plan_name` = \'ghkmkm\', `user_plan_price` = \'10\', `user_plan_dur` = \'30\', `user_plan_client` = \'\', `user_plan_date` = \'2025-09-18\'
+WHERE `user_id` = \'2\'')
+ 3 SYSTEMPATH\Database\BaseConnection.php(606): CodeIgniter\Database\BaseConnection->simpleQuery('UPDATE `user_tbl` SET `user_plan_name` = \'ghkmkm\', `user_plan_price` = \'10\', `user_plan_dur` = \'30\', `user_plan_client` = \'\', `user_plan_date` = \'2025-09-18\'
+WHERE `user_id` = \'2\'')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2476): CodeIgniter\Database\BaseConnection->query('UPDATE `user_tbl` SET `user_plan_name` = :user_plan_name:, `user_plan_price` = :user_plan_price:, `user_plan_dur` = :user_plan_dur:, `user_plan_client` = :user_plan_client:, `user_plan_date` = :user_plan_date:
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\WelcomeModel.php(91): CodeIgniter\Database\BaseBuilder->update([...])
+ 6 APPPATH\Controllers\Adminapis.php(164): App\Models\WelcomeModel->update_query([...], 'user_tbl', [...])
+ 7 SYSTEMPATH\CodeIgniter.php(932): App\Controllers\Adminapis->purchase_plan()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Adminapis))
+ 9 SYSTEMPATH\CodeIgniter.php(366): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ERROR - 2025-09-18 11:15:57 --> mysqli_sql_exception: Unknown column 'user_plan_client' in 'field list' in E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\MySQLi\Connection.php:295
+Stack trace:
+#0 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\MySQLi\Connection.php(295): mysqli->query('UPDATE `user_tb...', 0)
+#1 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\BaseConnection.php(692): CodeIgniter\Database\MySQLi\Connection->execute('UPDATE `user_tb...')
+#2 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\BaseConnection.php(606): CodeIgniter\Database\BaseConnection->simpleQuery('UPDATE `user_tb...')
+#3 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\Database\BaseBuilder.php(2476): CodeIgniter\Database\BaseConnection->query('UPDATE `user_tb...', Array, false)
+#4 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\app\Models\WelcomeModel.php(91): CodeIgniter\Database\BaseBuilder->update(Array)
+#5 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\app\Controllers\Adminapis.php(164): App\Models\WelcomeModel->update_query(Array, 'user_tbl', Array)
+#6 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\CodeIgniter.php(932): App\Controllers\Adminapis->purchase_plan()
+#7 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Adminapis))
+#8 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\system\CodeIgniter.php(366): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 E:\xampp_new1\htdocs\my_projects\InvoicingAiTool\PlausibleBack\index.php(79): CodeIgniter\CodeIgniter->run()
+#10 {main}
+CRITICAL - 2025-09-18 11:15:57 --> Unknown column 'user_plan_client' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 295.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(295): mysqli->query('UPDATE `user_tbl` SET `user_plan_name` = \'ghkmkm\', `user_plan_price` = \'10\', `user_plan_dur` = \'30\', `user_plan_client` = \'\', `user_plan_date` = \'2025-09-18\'
+WHERE `user_id` = \'2\'', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(692): CodeIgniter\Database\MySQLi\Connection->execute('UPDATE `user_tbl` SET `user_plan_name` = \'ghkmkm\', `user_plan_price` = \'10\', `user_plan_dur` = \'30\', `user_plan_client` = \'\', `user_plan_date` = \'2025-09-18\'
+WHERE `user_id` = \'2\'')
+ 3 SYSTEMPATH\Database\BaseConnection.php(606): CodeIgniter\Database\BaseConnection->simpleQuery('UPDATE `user_tbl` SET `user_plan_name` = \'ghkmkm\', `user_plan_price` = \'10\', `user_plan_dur` = \'30\', `user_plan_client` = \'\', `user_plan_date` = \'2025-09-18\'
+WHERE `user_id` = \'2\'')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2476): CodeIgniter\Database\BaseConnection->query('UPDATE `user_tbl` SET `user_plan_name` = :user_plan_name:, `user_plan_price` = :user_plan_price:, `user_plan_dur` = :user_plan_dur:, `user_plan_client` = :user_plan_client:, `user_plan_date` = :user_plan_date:
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\WelcomeModel.php(91): CodeIgniter\Database\BaseBuilder->update([...])
+ 6 APPPATH\Controllers\Adminapis.php(164): App\Models\WelcomeModel->update_query([...], 'user_tbl', [...])
+ 7 SYSTEMPATH\CodeIgniter.php(932): App\Controllers\Adminapis->purchase_plan()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Adminapis))
+ 9 SYSTEMPATH\CodeIgniter.php(366): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-09-18 23:51:24 --> Undefined variable $data
+in APPPATH\Controllers\Webcon.php on line 84.
+ 1 APPPATH\Controllers\Webcon.php(84): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $data', 'E:\\xampp_new1\\htdocs\\my_projects\\InvoicingAiTool\\PlausibleBack\\app\\Controllers\\Webcon.php', 84)
+ 2 SYSTEMPATH\CodeIgniter.php(932): App\Controllers\Webcon->create_web_now()
+ 3 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Webcon))
+ 4 SYSTEMPATH\CodeIgniter.php(366): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()

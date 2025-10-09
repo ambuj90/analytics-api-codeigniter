@@ -1,0 +1,20 @@
+CRITICAL - 2025-09-23 13:50:39 --> include(controllers/routes.js): Failed to open stream: No such file or directory
+in APPPATH/Views/front/apis/master_data.php on line 4.
+ 1 APPPATH/Views/front/apis/master_data.php(4): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 APPPATH/Views/front/apis/master_data.php(4): include()
+ 3 APPPATH/Views/front/index.php(26): include('/home/vx57mz34581p/api.analytcly.ai/app/Views/front/apis/master_data.php')
+ 4 SYSTEMPATH/View/View.php(224): include('/home/vx57mz34581p/api.analytcly.ai/app/Views/front/index.php')
+ 5 SYSTEMPATH/View/View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 6 SYSTEMPATH/Common.php(1180): CodeIgniter\View\View->render()
+ 7 APPPATH/Controllers/Adminapis.php(41): view()
+ 8 SYSTEMPATH/CodeIgniter.php(932): App\Controllers\Adminapis->view_report()
+ 9 SYSTEMPATH/CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+10 SYSTEMPATH/CodeIgniter.php(366): CodeIgniter\CodeIgniter->handleRequest()
+11 FCPATH/index.php(79): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-09-23 23:57:57 --> Undefined variable $data
+in APPPATH/Controllers/Webcon.php on line 69.
+ 1 APPPATH/Controllers/Webcon.php(69): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH/CodeIgniter.php(932): App\Controllers\Webcon->create_web_now()
+ 3 SYSTEMPATH/CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 4 SYSTEMPATH/CodeIgniter.php(366): CodeIgniter\CodeIgniter->handleRequest()
+ 5 FCPATH/index.php(79): CodeIgniter\CodeIgniter->run()
