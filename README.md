@@ -1,54 +1,48 @@
-# CodeIgniter 4 Framework
+# Analytics SaaS: CodeIgniter 4 REST API
 
-## What is CodeIgniter?
+The backend for a **website-analytics and appointment-booking SaaS** (frontend: [PlausibleFront](https://github.com/ambuj90/PlausibleFront)). It's a PHP / CodeIgniter 4 REST API covering authentication, membership plans and payments, analytics reports, AI chat and notifications.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+![PHP](https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=white)
+![CodeIgniter](https://img.shields.io/badge/CodeIgniter_4-EF4223?logo=codeigniter&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
+![Stripe](https://img.shields.io/badge/Stripe-635BFF?logo=stripe&logoColor=white)
+![PayPal](https://img.shields.io/badge/PayPal-00457C?logo=paypal&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI-412991?logo=openai&logoColor=white)
 
-This repository holds the distributable version of the framework.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+## What it does
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+| Area | Controllers / routes |
+| --- | --- |
+| **Auth and users** | `admin_apis/register_now`, `login_now`, `forgot_now`, `change_pass_now`, `ver_email`, `profile_up_now`, `get_users`, plus Google login (`GoogleLoginController`) |
+| **Plans and payments** | `Plancon`, `admin_apis/purchase_plan`, Stripe Checkout (`stripe/redirectToPaymentGateway`, `handlePaymentResponse`, `cancelPayment`) and Stripe / PayPal connect callbacks |
+| **Analytics** | `Analyticscon`, `web/report/:site/:range` reports and a dashboard summary |
+| **AI chat** | `Chatcon`: conversations and messages, with replies generated through the OpenAI Chat Completions API |
+| **Notifications and files** | `get_noties`, `file_upload` |
 
-The user guide corresponding to the latest version of the framework can be found
-[here](https://codeigniter4.github.io/userguide/).
+## Architecture
 
-## Important Change with index.php
+```mermaid
+flowchart LR
+  FE[Vue 3 dashboard] -->|REST| CI[CodeIgniter 4 controllers]
+  CI --> DB[(MySQL)]
+  CI --> ST[Stripe]
+  CI --> PP[PayPal]
+  CI --> OA[OpenAI]
+  CI --> GA[Google OAuth]
+```
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+## Setup
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+```bash
+composer install       # vendor/ is also committed
+# edit .env: database.*, app.baseURL and your API keys
+php spark serve        # http://localhost:8080
+```
 
-**Please** read the user guide for a better explanation of how CI4 works!
+> Keep every key (Stripe, PayPal, OpenAI, Google) in `.env`, never in controllers.
 
-## Repository Management
+Built on the [CodeIgniter 4](https://codeigniter.com) framework (MIT).
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+---
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
-
-## Contributing
-
-We welcome contributions from the community.
-
-Please read the [*Contributing to CodeIgniter*](https://github.com/codeigniter4/CodeIgniter4/blob/develop/CONTRIBUTING.md) section in the development repository.
-
-## Server Requirements
-
-PHP version 7.4 or higher is required, with the following extensions installed:
-
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
-
-Additionally, make sure that the following extensions are enabled in your PHP:
-
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+Backend built by [Ambuj Sharma](https://ambujsharma.com)
